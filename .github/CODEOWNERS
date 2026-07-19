@@ -1,0 +1,26 @@
+# Default owner
+* @jianzushen
+
+# Skill entry, workflow routing, scientific rules and schemas
+/SKILL.md @jianzushen
+/workflows/ @jianzushen
+/references/ @jianzushen
+/schemas/ @jianzushen
+/templates/ @jianzushen
+
+# Browser review, state control and deterministic scripts
+/scripts/ @jianzushen
+/scripts/review_ui/ @jianzushen
+
+# Tests, validation and release controls
+/tests/ @jianzushen
+/validation/ @jianzushen
+/.github/workflows/ @jianzushen
+/RELEASE.md @jianzushen
+/VERSION @jianzushen
+
+# Security, licensing and scientific provenance
+/SECURITY.md @jianzushen
+/LICENSE @jianzushen
+/CITATION.cff @jianzushen
+/THIRD_PARTY_NOTICES.md @jianzushen
