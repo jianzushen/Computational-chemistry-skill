@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/computational-chemistry-skill-preview.jpg" alt="Computational Chemistry Skill" width="100%">
+  <img src="assets/computational-chemistry-skill-preview.png" alt="Computational Chemistry Skill" width="100%">
 </p>
 
 <h1 align="center">Computational Chemistry Skill</h1>
