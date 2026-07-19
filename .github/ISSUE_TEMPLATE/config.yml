@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: 安装说明
+    url: https://github.com/jianzushen/Computational-chemistry-skill/blob/main/docs/INSTALLATION.md
+    about: 安装、依赖、虚拟环境和浏览器访问要求
+  - name: 使用说明
+    url: https://github.com/jianzushen/Computational-chemistry-skill/blob/main/docs/USAGE.md
+    about: 阶段流程、审批、结果上传和项目恢复方法
+  - name: 贡献指南
+    url: https://github.com/jianzushen/Computational-chemistry-skill/blob/main/CONTRIBUTING.md
+    about: 提交代码、科学规则、测试和文档修改前请先阅读
