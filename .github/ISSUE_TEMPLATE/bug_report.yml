@@ -1,0 +1,126 @@
+name: Bug 报告
+description: 报告可复现的软件、页面、状态、文件或工作流问题
+title: "[Bug] "
+labels: []
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢提交问题。请删除或脱敏凭据、SSH 信息、许可证配置、未发表数据和真实集群身份信息。
+
+  - type: input
+    id: version
+    attributes:
+      label: Skill 版本或提交号
+      description: 例如 v1.0.0 或 Git commit SHA
+      placeholder: v1.0.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 问题区域
+      options:
+        - SKILL.md 或阶段路由
+        - 方案编辑页面
+        - 浏览器审查与回传
+        - 版本历史或差异分析
+        - Schema 或 JSON 数据转换
+        - 输入文件生成
+        - 结果验收或数据分析
+        - 论文说明或交付归档
+        - 安装、依赖或环境
+        - 其他
+    validations:
+      required: true
+
+  - type: input
+    id: stage
+    attributes:
+      label: 当前阶段和状态
+      description: 例如 Stage 1 / WAITING_FOR_REVIEW_DECISION
+      placeholder: Stage 1 / WAITING_FOR_REVIEW_DECISION
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: 问题说明
+      description: 清楚说明实际发生了什么
+      placeholder: 描述问题、错误信息和影响
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: 复现步骤
+      description: 从干净状态开始，按顺序列出可复现步骤
+      placeholder: |
+        1. 启动……
+        2. 打开……
+        3. 提交……
+        4. 出现……
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: 预期行为
+      placeholder: 说明正确情况下应发生什么
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: 实际行为
+      placeholder: 说明当前实际发生什么
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: 运行环境
+      description: 操作系统、Python、浏览器、AI 工具、运行位置和相关依赖版本
+      placeholder: |
+        OS: Windows 11
+        Python: 3.11.x
+        Browser: Chrome
+        AI tool: ...
+        Local/WSL/SSH/Container: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: review_context
+    attributes:
+      label: 审查回传上下文
+      description: 若与网页审批有关，请提供已脱敏的 stage、request_id 后 8 位、content_hash 前后各 8 位、HTTP 状态和决策状态
+      placeholder: |
+        stage: stage1
+        request_id suffix: ab12cd34
+        content_hash: sha256:12345678...90abcdef
+        decision/status: ...
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: 日志和错误
+      description: 粘贴最小必要日志或异常堆栈，不要包含敏感路径和凭据
+      render: shell
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索现有 Issue，未发现相同问题
+          required: true
+        - label: 我已删除或脱敏凭据、许可证信息、私钥和未发表数据
+          required: true
+        - label: 我理解静态测试通过不等于科研计算收敛或科学结论成立
+          required: true
