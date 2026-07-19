@@ -1,0 +1,84 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  quality:
+    name: ${{ matrix.os }} / Python ${{ matrix.python-version }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        python-version: ["3.10", "3.11", "3.12"]
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+
+      - name: Set up Python
+        uses: actions/setup-python@v6
+        with:
+          python-version: ${{ matrix.python-version }}
+          cache: pip
+          cache-dependency-path: |
+            requirements.txt
+            requirements-dev.txt
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements-dev.txt
+
+      - name: Check required repository files
+        run: >-
+          python -c "from pathlib import Path;
+          required=['README.md','LICENSE','VERSION','CITATION.cff','CHANGELOG.md','SECURITY.md','SUPPORT.md','CODE_OF_CONDUCT.md','requirements.txt','requirements-dev.txt','pyproject.toml'];
+          missing=[p for p in required if not Path(p).is_file()];
+          assert not missing, f'Missing required files: {missing}'"
+
+      - name: Check version consistency
+        run: >-
+          python -c "from pathlib import Path;
+          version=Path('VERSION').read_text(encoding='utf-8').strip();
+          readme=Path('README.md').read_text(encoding='utf-8');
+          citation=Path('CITATION.cff').read_text(encoding='utf-8');
+          changelog=Path('CHANGELOG.md').read_text(encoding='utf-8');
+          assert version, 'VERSION is empty';
+          assert f'version-{version}-' in readme, 'README badge version mismatch';
+          assert f'version: \"{version}\"' in citation or f'version: {version}' in citation, 'CITATION.cff version mismatch';
+          assert version in changelog, 'CHANGELOG.md version missing'"
+
+      - name: Validate JSON and YAML files
+        run: >-
+          python -c "from pathlib import Path; import json, yaml;
+          ignored={'.git','.venv','venv','build','dist'};
+          files=[p for p in Path('.').rglob('*') if p.is_file() and not ignored.intersection(p.parts)];
+          [(json.loads(p.read_text(encoding='utf-8')), print(f'JSON OK: {p}')) for p in files if p.suffix in {'.json','.jsonl'} and p.suffix == '.json'];
+          [(yaml.safe_load(p.read_text(encoding='utf-8')), print(f'YAML OK: {p}')) for p in files if p.suffix in {'.yaml','.yml','.cff'}]"
+
+      - name: Run Ruff
+        run: ruff check .
+
+      - name: Run mypy when Python sources exist
+        run: >-
+          python -c "from pathlib import Path; import subprocess, sys;
+          files=list(Path('scripts').rglob('*.py')) if Path('scripts').exists() else [];
+          sys.exit(subprocess.call([sys.executable,'-m','mypy','scripts']) if files else 0)"
+
+      - name: Run tests when test files exist
+        run: >-
+          python -c "from pathlib import Path; import subprocess, sys;
+          files=list(Path('tests').rglob('test_*.py'))+list(Path('tests').rglob('*_test.py')) if Path('tests').exists() else [];
+          sys.exit(subprocess.call([sys.executable,'-m','pytest']) if files else 0)"
