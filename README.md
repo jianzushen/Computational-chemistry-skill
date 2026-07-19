@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/computational-chemistry-skill-preview.jpg" alt="Computational Chemistry Skill" width="100%">
+</p>
+
 <h1 align="center">Computational Chemistry Skill</h1>
 
 <p align="center"><strong>面向计算化学研究的分阶段方案设计、浏览器审查、计算准备、结果分析与科研说明工作流</strong></p>
