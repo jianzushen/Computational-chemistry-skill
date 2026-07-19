@@ -1,0 +1,107 @@
+name: 科学规则问题
+description: 报告软件关键字、参数含义、单位、参考态、证据能力或结论边界问题
+title: "[Science] "
+labels: []
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        此模板用于计算化学方法、软件映射和科学结论边界。请提供可核查依据，优先使用官方软件手册、方法论文、正式期刊论文或权威数据库。
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: 问题类型
+      options:
+        - 软件关键字或参数映射
+        - 单位、符号或参考态
+        - 任务与物理/化学性质对应关系
+        - 证据能够支持的结论
+        - 证据不能单独支持的结论
+        - 软件版本差异
+        - 商业软件与开源替代说明
+        - 数据处理或比较口径
+        - 其他科学规则
+    validations:
+      required: true
+
+  - type: input
+    id: software
+    attributes:
+      label: 软件、版本和模块
+      placeholder: Quantum ESPRESSO 7.x / pw.x
+
+  - type: input
+    id: field_path
+    attributes:
+      label: 相关文件或字段路径
+      description: 例如 references/...、schema 字段或页面字段
+      placeholder: references/software_parameter_mapping.yaml
+
+  - type: textarea
+    id: current_rule
+    attributes:
+      label: 当前规则或当前行为
+      description: 准确描述当前实现如何解释参数、单位、证据或结论
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 科学问题
+      description: 说明当前规则为什么不准确、不完整或适用范围过宽
+    validations:
+      required: true
+
+  - type: textarea
+    id: correction
+    attributes:
+      label: 建议修正
+      description: 给出建议的新规则、适用条件、单位、参考态和限制
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence_scope
+    attributes:
+      label: 证据与结论边界
+      description: 明确该参数或任务能支持什么、不能单独支持什么，以及需要哪些佐证
+      placeholder: |
+        可支持：……
+        不可单独支持：……
+        建议佐证：……
+    validations:
+      required: true
+
+  - type: textarea
+    id: sources
+    attributes:
+      label: 依据与来源
+      description: 提供官方文档、论文 DOI、书籍或数据库条目。不要粘贴受版权保护的长篇原文。
+      placeholder: |
+        1. 官方手册章节……
+        2. DOI: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: 版本与兼容性影响
+      description: 说明哪些软件版本、旧项目、Schema 或工作流会受到影响
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已区分软件事实、科学推断和个人建议
+          required: true
+        - label: 我已说明适用软件版本和限制条件
+          required: true
+        - label: 我没有把名称相似的不同软件参数直接视为一一等价
+          required: true
+        - label: 内容中不包含未授权数据、凭据或许可证资源
+          required: true
