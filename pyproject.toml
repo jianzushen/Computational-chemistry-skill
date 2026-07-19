@@ -56,3 +56,12 @@ no_implicit_optional = true
 check_untyped_defs = true
 disallow_untyped_defs = false
 exclude = "(^examples/|^validation/)"
+
+[[tool.mypy.overrides]]
+module = [
+  "ase.*",
+  "pymatgen.*",
+  "spglib",
+  "spglib.*",
+]
+ignore_missing_imports = true

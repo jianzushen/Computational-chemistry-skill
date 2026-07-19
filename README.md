@@ -95,7 +95,7 @@ Computational Chemistry Skill 将研究目标、实验现象、结构信息、�
 
 按照任务依赖顺序生成几何优化、静态计算、能量、吸附能、差分电荷密度、原子电荷、DOS/PDOS、COHP/COOP、QTAIM、分子动力学或其他任务所需的输入文件和执行说明。
 
-生成文件后，工作流会提示用户保持当前会话并等待真实计算结果。正式科研软件、作业提交和远程计算由用户完成。
+生成文件后，工作流会进入等待用户回传真实计算结果的状态。用户不需要保持页面持续打开，但应保留本次对话；正式科研软件、作业提交和远程计算由用户完成，计算结束后再返回同一对话上传实际输入、输出、日志和最终结构。
 
 ### 阶段 3：结果处理与证据分析
 
@@ -137,6 +137,14 @@ Computational Chemistry Skill 将研究目标、实验现象、结构信息、�
 
 页面连接成功不等于审批完成。旧决策文件、错误请求编号、错误阶段、错误内容哈希和无效 JSON 均不能解除阻塞；页面关闭、等待超时或服务器退出也不会被解释为批准。
 
+如果网页已经提示审批提交成功，但当前对话没有自动恢复，请返回原对话并发送一条明确的继续指令，例如：
+
+```text
+网页审批已经完成，请验证当前审批记录，然后开始下一步。
+```
+
+这条消息只用于唤醒或恢复工作流，不代替网页审批。Skill 仍须读取当前项目的 `review_decision.json`，确认其中的 `request_id`、`stage`、`content_hash` 和 `status` 与当前请求完全匹配，才能从已批准节点继续。
+
 审查决定包含以下关键字段：
 
 ```json
@@ -174,6 +182,32 @@ Computational Chemistry Skill 将研究目标、实验现象、结构信息、�
 方案保存后形成独立版本，不直接覆盖已批准方案。页面提供当前方案、版本历史、前后差异、科学权重变化、工作量变化、证据链变化、结果影响和风险提示。
 
 普通用户默认看到自然语言差异，例如研究目标变化、科学问题新增或删除、任务与参数变化、依赖调整、工作量变化和结论范围变化。技术用户可进一步查看字段路径级 JSON Diff。
+
+## 建议的前置软件
+
+建议使用独立的 Python 3.10 或更高版本环境运行本 Skill，避免与已有科研软件环境发生依赖冲突。浏览器审查、Schema 校验和项目状态控制所需的基础依赖由仓库的 `requirements.txt` 管理：
+
+```text
+python -m pip install --upgrade pip
+python -m pip install -r requirements.txt
+```
+
+涉及晶体、表面、界面、结构文件或对称性处理时，建议另外安装以下计算化学工具：
+
+| 软件 | 建议用途 | 要求级别 |
+|---|---|---|
+| [ASE](https://docs.ase-lib.org/) | 原子结构读写、结构构建、晶胞与周期性信息处理 | 结构工作流强烈建议 |
+| [pymatgen](https://pymatgen.org/installation.html) | 晶体与分子结构解析、材料结构操作及格式转换 | 材料工作流强烈建议 |
+| [spglib](https://spglib.readthedocs.io/en/stable/python-interface.html) | 空间群、晶体对称性和标准化检查 | 周期体系强烈建议 |
+| NumPy | 坐标、晶格和数值数组处理 | 通常由上述工具自动安装 |
+
+可以使用以下命令安装建议组件：
+
+```text
+python -m pip install ase pymatgen spglib numpy
+```
+
+这些库不是正式科研计算程序，也不会使 Skill 自动运行计算。Quantum ESPRESSO、CP2K、Gaussian、ORCA、GROMACS 或其他计算引擎应根据已批准方案由用户另行安装、授权并执行。若 ASE、pymatgen 或 spglib 缺失，纯方案规划和浏览器审查仍可使用，但依赖真实结构解析、构建或对称性检查的阶段可能暂停并报告缺失依赖。
 
 ## 快速开始
 
@@ -243,19 +277,17 @@ Skill 负责规划、生成、检查、指导、记录和说明。静态检查�
 Computational-chemistry-skill/
 ├── README.md
 ├── SKILL.md
-├── workflows/          # 阶段路由与执行规则
+├── agents/             # Codex 技能展示与默认提示元数据
+├── assets/             # 各阶段审查页面与方案编辑器资源
+├── evals/              # 工作流路由和各阶段评估案例
 ├── references/         # 软件、方法、参数与科学边界
 ├── scripts/            # 审查服务、状态处理和确定性工具
 │   └── review_ui/      # 浏览器审查前后端
-├── schemas/            # 方案、请求、决定和版本 Schema
-├── templates/          # 项目、输入、说明和归档模板
 ├── docs/               # 使用、页面、验证和故障排查文档
-├── examples/           # 最小示例与演示项目
-├── tests/              # 单元、集成和端到端测试
-└── validation/         # 逐阶段回传与回归验证记录
+└── .github/            # CI、Issue、PR 与仓库协作配置
 ```
 
-`SKILL.md` 是 AI 执行入口，README 是用户阅读入口。阶段规则由 `workflows/` 管理，软件与方法边界由 `references/` 管理，确定性页面服务和验证程序由 `scripts/` 管理。
+`SKILL.md` 是 AI 执行入口，README 是用户阅读入口。阶段规则和软件方法边界由 `references/` 管理，确定性页面服务、状态控制和验证程序由 `scripts/` 管理。
 
 ## 许可证
 
