@@ -1,0 +1,94 @@
+name: 功能建议
+description: 建议新的功能、交互、工作流、文档或兼容性改进
+title: "[Feature] "
+labels: []
+assignees: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        请描述用户问题和科学或工程价值，不要只给出实现方式。涉及软件参数和结论边界时，请改用“科学规则问题”模板。
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: 功能区域
+      options:
+        - 阶段工作流
+        - 结构化方案编辑器
+        - 浏览器审查与回传
+        - 模型或输入文件生成
+        - 结果验收和数据分析
+        - 论文说明和归档
+        - 软件兼容与开源替代
+        - 测试、验证和发布
+        - 安装、文档和示例
+        - 其他
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 需要解决的问题
+      description: 说明当前用户在什么场景下遇到什么困难
+      placeholder: 当前……导致……
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: 建议方案
+      description: 描述期望的用户行为、输入、输出和界面变化
+      placeholder: 建议增加……用户可以……系统应……
+    validations:
+      required: true
+
+  - type: textarea
+    id: workflow
+    attributes:
+      label: 对工作流的影响
+      description: 说明涉及哪些阶段、阻塞点、审批、回退、文件或状态
+      placeholder: Stage 1 / Stage 2.3 / browser review / schema / ...
+
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 可验收标准
+      description: 给出能够验证该功能已正确完成的条件
+      placeholder: |
+        - 未提交审批时保持阻塞
+        - 保存后未知字段不丢失
+        - 旧项目仍可读取
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 已考虑的替代方案
+      placeholder: 说明尝试过的其他方案及其不足
+
+  - type: checkboxes
+    id: scope
+    attributes:
+      label: 影响范围
+      options:
+        - label: 可能修改 Schema 或数据格式
+        - label: 可能修改阶段状态或审批逻辑
+        - label: 可能增加第三方依赖
+        - label: 可能影响旧项目兼容性
+        - label: 需要新增或更新文档
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: 提交前确认
+      options:
+        - label: 我已搜索现有 Issue 和 Pull Request
+          required: true
+        - label: 建议不会绕过用户审批或伪造科研证据
+          required: true
+        - label: 内容中不包含凭据、许可证文件或未脱敏数据
+          required: true
