@@ -64,7 +64,10 @@ def _pid_alive(pid: Any) -> bool:
 
         process_query_limited_information = 0x1000
         still_active = 259
-        kernel32 = ctypes.WinDLL("kernel32", use_last_error=True)
+        win_dll = getattr(ctypes, "WinDLL", None)
+        if win_dll is None:
+            return False
+        kernel32 = win_dll("kernel32", use_last_error=True)
         kernel32.OpenProcess.argtypes = (wintypes.DWORD, wintypes.BOOL, wintypes.DWORD)
         kernel32.OpenProcess.restype = wintypes.HANDLE
         kernel32.GetExitCodeProcess.argtypes = (wintypes.HANDLE, ctypes.POINTER(wintypes.DWORD))
@@ -226,7 +229,10 @@ def _open_browser(url: str) -> tuple[bool, str | None]:
         return True, None
     try:
         if os.name == "nt":
-            os.startfile(url)
+            startfile = getattr(os, "startfile", None)
+            if startfile is None:
+                return False, "os.startfile is unavailable"
+            startfile(url)
             return True, None
         opened = bool(webbrowser.open(url, new=1))
         return opened, None if opened else "webbrowser.open returned false"
@@ -324,7 +330,7 @@ def run_review_session(
     server_path = Path(__file__).resolve().parent / "server.py"
     log_path = review_dir / "server.log"
     log_handle = log_path.open("a", encoding="utf-8", buffering=1)
-    creation_flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+    creation_flags = int(getattr(subprocess, "CREATE_NO_WINDOW", 0)) if os.name == "nt" else 0
     process = subprocess.Popen(
         [
             sys.executable,

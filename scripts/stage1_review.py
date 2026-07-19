@@ -1468,7 +1468,7 @@ def start_browser_review_process(planning_dir: Path) -> dict[str, Any]:
             }
 
     log_file = planning_dir / "stage1_review_gate.log"
-    creation_flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
+    creation_flags = int(getattr(subprocess, "CREATE_NO_WINDOW", 0)) if os.name == "nt" else 0
     command = [
         sys.executable,
         str(Path(__file__).resolve()),
