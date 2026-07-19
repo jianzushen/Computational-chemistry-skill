@@ -1,0 +1,382 @@
+name: Feature Request / 功能建议
+description: Propose a workflow improvement, software integration, scientific rule, document update, or research scenario. / 提议工作流、软件支持、科学规则、文档或研究场景改进。
+title: "[Feature] "
+labels:
+  - enhancement
+assignees: []
+
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢你为 Computational Chemistry Skill 提出改进建议。
+
+        请重点说明需要解决的科研或使用问题，而不是仅列出希望增加的功能。建议应说明适用场景、预期工作方式、科学依据、输入与输出，以及对现有工作流的影响。
+
+        本项目用于计算方案设计、模型规划、输入文件生成、结果检查、数据处理指导、科学分析和论文计算说明撰写，不自动执行正式计算，不自动提交超算任务，也不会将未实际使用的软件描述为现有结果的真实计算来源。
+
+        请勿在公开表单中上传未发表结构、私人研究数据、商业软件文件、许可证信息、密码、访问令牌、SSH 私钥、超算账户或其他敏感内容。
+
+        Thank you for proposing an improvement to Computational Chemistry Skill.
+
+        Describe the scientific or operational problem that should be solved rather than providing only a list of desired features. Explain the intended research scenario, workflow, scientific basis, inputs, outputs, and potential effects on the existing system.
+
+        Do not include unpublished structures, private research data, commercial software files, credentials, license information, or other sensitive content.
+
+  - type: dropdown
+    id: request_category
+    attributes:
+      label: 建议类型 / Request category
+      description: 请选择最接近本建议的一项。/ Select the category that best represents this request.
+      options:
+        - 科学问题与计算方案设计 / Scientific-question and calculation planning
+        - 材料表面模型设计 / Material surface modeling
+        - 材料界面模型设计 / Material interface modeling
+        - 缺陷、掺杂或官能化模型 / Defect, doping, or functionalization modeling
+        - 软件输入文件生成 / Scientific software input generation
+        - 超算或本地运行脚本生成 / HPC or local run-script generation
+        - 静态检查与文件验证 / Static validation and file inspection
+        - 计算结果数据处理指导 / Computational data-processing guidance
+        - 科学证据与结果分析 / Scientific evidence and result interpretation
+        - 论文计算方法与结果撰写 / Manuscript methods and results writing
+        - 项目状态、来源追踪与归档 / Project state, provenance, and archiving
+        - 文档、界面或使用体验 / Documentation, interface, or usability
+        - 测试、评估或回归验证 / Testing, evaluation, or regression validation
+        - 其他 / Other
+    validations:
+      required: true
+
+  - type: input
+    id: request_summary
+    attributes:
+      label: 建议概述 / Request summary
+      description: 用一句话说明需要增加或改进的内容。/ Summarize the requested improvement in one sentence.
+      placeholder: 例如：增加对非对称 slab 表面能参考体系的检查和说明。
+    validations:
+      required: true
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: 需要解决的问题 / Problem to be solved
+      description: 说明当前工作流中存在什么困难，以及为什么现有方式不足以解决该问题。
+      placeholder: |
+        请说明：
+        - 当前科研任务或使用场景；
+        - 现有工作流如何处理该任务；
+        - 当前存在的限制、错误风险或重复操作；
+        - 该问题可能影响哪些模型、计算结果或科学结论。
+
+        Please explain:
+        - the current research task or usage scenario;
+        - how the existing workflow handles it;
+        - the current limitation, risk, or repetitive work;
+        - which models, results, or conclusions may be affected.
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposed_workflow
+    attributes:
+      label: 建议的工作方式 / Proposed workflow
+      description: 以完整过程说明建议如何运行，不要只写功能名称。
+      placeholder: |
+        例如：
+
+        当用户选择非对称 slab 时，工作流首先识别两个表面的终止是否相同，然后要求用户确定表面能定义和参考体系。生成计算文件前，系统检查偶极修正、固定层、真空层和化学计量是否一致。用户返回结果后，系统按照批准的公式检查能量项是否完整，并在论文方法中记录真实参考定义。
+    validations:
+      required: true
+
+  - type: textarea
+    id: research_scenario
+    attributes:
+      label: 适用的研究场景 / Intended research scenario
+      description: 说明本建议适用于哪些材料、分子、模型或计算任务。
+      placeholder: |
+        例如：
+        - 周期性无机材料表面；
+        - 不同终止的非对称 slab；
+        - 具有偶极矩的极性表面；
+        - 使用 Quantum ESPRESSO 或 CP2K 的表面能计算；
+        - 需要与 XRD、HRTEM 或 XPS 结果相互佐证的研究。
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_input
+    attributes:
+      label: 所需输入 / Required inputs
+      description: 说明用户或前序阶段需要提供哪些信息和文件。
+      placeholder: |
+        例如：
+        - 已批准的表面模型；
+        - CIF、POSCAR、XYZ 或其他结构文件；
+        - 表面终止和固定层设置；
+        - 软件名称和版本；
+        - 参考体系定义；
+        - 用户实际输入和输出文件。
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_output
+    attributes:
+      label: 预期输出 / Expected outputs
+      description: 说明完成该工作后应生成什么文件、报告、判断或用户提示。
+      placeholder: |
+        例如：
+        - 表面能计算任务说明；
+        - 软件输入文件；
+        - 静态检查报告；
+        - 参考体系一致性检查结果；
+        - 数据处理教程；
+        - 可以进入论文的计算方法说明。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: workflow_stage
+    attributes:
+      label: 主要影响阶段 / Primary affected stage
+      description: 请选择受本建议影响最大的工作流阶段。
+      options:
+        - 全局控制：状态、审批、版本和来源追踪 / Global control
+        - 第一阶段：科学问题与计算方案 / Stage 1
+        - 第二阶段第一步：材料表面设计 / Stage 2.1
+        - 第二阶段第二步：材料界面设计 / Stage 2.2
+        - 第二阶段第三步：正式计算文件生成 / Stage 2.3
+        - 第三阶段：数据处理与结果分析 / Stage 3
+        - 第四阶段：结论与论文内容 / Stage 4
+        - 第五阶段：归档与交付 / Stage 5
+        - 跨多个阶段 / Multiple stages
+        - 暂时无法确定 / Unknown
+    validations:
+      required: true
+
+  - type: dropdown
+    id: change_type
+    attributes:
+      label: 修改性质 / Nature of the change
+      description: 说明该建议主要影响哪一层内容。
+      options:
+        - 提示词或交互逻辑 / Prompt or interaction logic
+        - 确定性脚本 / Deterministic script
+        - 软件输入模板 / Software input template
+        - 软件能力或参数映射 / Software capability or parameter mapping
+        - 科学公式或参考体系 / Scientific formula or reference system
+        - 数据处理规则 / Data-processing rule
+        - 结果解释与证据规则 / Interpretation or evidence rule
+        - 项目状态与来源追踪 / State or provenance logic
+        - 文档或示例 / Documentation or example
+        - 测试与评估 / Testing or evaluation
+        - 多种类型 / Multiple types
+        - 暂时无法确定 / Unknown
+    validations:
+      required: true
+
+  - type: textarea
+    id: scientific_basis
+    attributes:
+      label: 科学或技术依据 / Scientific or technical basis
+      description: 涉及计算方法、公式、软件能力或科学判断时，请说明依据。
+      placeholder: |
+        可以提供：
+        - 软件官方文档名称；
+        - 方法原始文献；
+        - 公式和符号定义；
+        - 已验证的测试结果；
+        - 不同方法之间的适用范围；
+        - 当前实现产生错误的具体原因。
+
+        不需要复制完整文献内容，但应提供足够信息以便核查。
+    validations:
+      required: false
+
+  - type: input
+    id: related_software
+    attributes:
+      label: 相关软件及版本 / Related software and version
+      description: 若建议涉及特定软件，请填写软件名称和适用版本；不涉及时填写 N/A。
+      placeholder: 例如：Quantum ESPRESSO 7.5、CP2K 2024.3、ORCA 6.1.1 或 N/A
+    validations:
+      required: true
+
+  - type: textarea
+    id: software_requirements
+    attributes:
+      label: 软件支持要求 / Software support requirements
+      description: 涉及新增或改进软件支持时，请说明具体任务、模块、输入和最低输出要求。
+      placeholder: |
+        例如：
+        - 软件模块或可执行程序；
+        - 支持的模型类型；
+        - 支持的计算任务；
+        - 必需输入参数；
+        - 必需依赖文件；
+        - 最低结果文件；
+        - 静态检查内容；
+        - 明确不适用的场景。
+
+        不涉及软件支持时填写 N/A。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: execution_boundary
+    attributes:
+      label: 是否涉及执行权限 / Execution boundary
+      description: 本项目原则上只生成文件，不自动运行正式计算或提交超算任务。
+      options:
+        - 不涉及程序执行 / Does not involve program execution
+        - 仅生成用户手动运行的命令或脚本 / Generates commands or scripts for manual execution only
+        - 可能涉及本地确定性辅助脚本 / May involve a local deterministic helper script
+        - 建议包含自动运行正式计算或超算任务 / Proposes automatic production calculation or job submission
+        - 暂时无法确定 / Unknown
+    validations:
+      required: true
+
+  - type: textarea
+    id: human_approval
+    attributes:
+      label: 用户确认与审批节点 / Human approval points
+      description: 说明哪些模型、参数、计算或文件操作必须由用户确认。
+      placeholder: |
+        例如：
+        - 用户确认候选晶面；
+        - 用户选择最终表面终止；
+        - 用户批准界面匹配方案；
+        - 用户确认计算方法和参考体系；
+        - 用户检查输入文件和超算脚本；
+        - 用户自行运行计算；
+        - 用户批准进入下一证据节点。
+    validations:
+      required: true
+
+  - type: textarea
+    id: evidence_role
+    attributes:
+      label: 证据功能与预期结论 / Evidential role and intended conclusion
+      description: 若建议涉及新增计算，请说明该计算获得什么参数、表征什么性质以及支持什么结论。
+      placeholder: |
+        请说明：
+        - 直接获得的参数；
+        - 参数代表的物理或化学性质；
+        - 与哪些计算或实验相互佐证；
+        - 可以支持的结论；
+        - 不能单独证明的内容。
+
+        不涉及科学计算时填写 N/A。
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: 前置条件与后续依赖 / Prerequisites and downstream dependencies
+      description: 说明该功能在什么条件下才能执行，以及哪些后续任务依赖其结果。
+      placeholder: |
+        例如：
+        - 必须先完成表面模型审批；
+        - 必须具有收敛的几何优化结构；
+        - 高精度静态计算通过后才能生成 PDOS；
+        - Bader 分析依赖一致的电荷密度文件；
+        - 论文结论依赖用户返回的真实结果。
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: 已考虑的替代方案 / Alternatives considered
+      description: 说明是否存在更简单的方法、已有工具或暂时可用的解决方式。
+      placeholder: |
+        例如：
+        - 通过现有模板手动修改；
+        - 使用其他开源软件完成；
+        - 在数据处理阶段增加人工检查；
+        - 暂时通过文档说明规避；
+        - 不增加该功能并说明原因。
+    validations:
+      required: false
+
+  - type: textarea
+    id: compatibility
+    attributes:
+      label: 对现有工作流的影响 / Impact on the existing workflow
+      description: 说明是否改变已有目录、参数、状态、审批、文件格式或结论追踪方式。
+      placeholder: |
+        请考虑：
+        - 是否影响现有项目恢复；
+        - 是否修改已批准任务；
+        - 是否改变输入或输出格式；
+        - 是否影响其他软件；
+        - 是否需要迁移旧项目；
+        - 是否改变论文方法来源；
+        - 是否引入新的依赖。
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: 建议优先级 / Suggested priority
+      description: 根据实际影响选择，不代表维护者最终排期。
+      options:
+        - 低：主要改善文档或操作便利性 / Low
+        - 中：减少重复操作或改进常见场景 / Medium
+        - 高：影响模型、计算文件或结果可靠性 / High
+        - 紧急：可能造成文件损坏、数据泄露或严重科学错误 / Critical
+    validations:
+      required: true
+
+  - type: textarea
+    id: validation_plan
+    attributes:
+      label: 建议的验证方式 / Proposed validation
+      description: 说明如何判断该建议已经正确实现。
+      placeholder: |
+        例如：
+        - 使用一个最小表面模型进行测试；
+        - 检查生成文件的关键字段；
+        - 验证原始文件未被覆盖；
+        - 比较修改前后的状态记录；
+        - 使用两个软件版本进行兼容性测试；
+        - 增加失败分流和跨对话恢复测试。
+    validations:
+      required: true
+
+  - type: textarea
+    id: additional_context
+    attributes:
+      label: 其他说明 / Additional context
+      description: 提供必要的示意图、匿名化示例、相关 Issue 或补充说明。
+      placeholder: |
+        可以提供经过匿名化和最小化处理的示例。
+
+        请勿上传：
+        - 未发表科研数据；
+        - 商业软件文件；
+        - 密码、令牌或私钥；
+        - 许可证和超算账户信息；
+        - 私人绝对路径；
+        - 不具备再分发许可的第三方文件。
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: confirmations
+    attributes:
+      label: 提交前确认 / Pre-submission confirmation
+      options:
+        - label: 我已经搜索现有 Issue 和 Pull Request，未发现相同建议。/ I searched existing issues and pull requests and found no duplicate.
+          required: true
+        - label: 我已经说明需要解决的问题，而不是仅列出功能名称。/ I described the problem to be solved rather than only listing a feature name.
+          required: true
+        - label: 本建议不会将未实际使用的软件描述为真实计算来源。/ This request does not misrepresent unused software as the source of existing results.
+          required: true
+        - label: 我理解正式计算和超算任务必须由用户检查并手动执行。/ I understand that production calculations and HPC jobs must be reviewed and executed manually by the user.
+          required: true
+        - label: 我已经删除凭据、私人路径、许可证信息和未公开科研数据。/ I removed credentials, private paths, license information, and unpublished research data.
+          required: true
+        - label: 我已经阅读并同意遵守行为守则。/ I have read and agree to follow the Code of Conduct.
+          required: true
