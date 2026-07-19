@@ -1,0 +1,102 @@
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pyre/
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Packaging and coverage
+build/
+dist/
+*.egg-info/
+.coverage
+.coverage.*
+htmlcov/
+coverage.xml
+
+# IDE and operating system files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# Logs, processes, locks and temporary files
+*.log
+*.pid
+*.lock
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+~$*
+tmp/
+temp/
+.cache/
+
+# Local workflow runs and user projects
+workspace/
+workspaces/
+runs/
+local_projects/
+scratch/
+
+# Browser-review runtime artifacts
+**/review/server.log
+**/review/session.json
+**/review/lock.json
+**/review/*.pid
+**/review/*.tmp
+**/live_preview/
+
+# Computational outputs should not be committed by default
+*.chk
+*.fchk
+*.wfn
+*.wfx
+*.cube
+*.cub
+*.gbw
+*.hess
+*.molden
+*.molden.input
+*.rwf
+*.trj
+*.xtc
+*.trr
+*.edr
+*.tpr
+*.cpt
+WAVECAR
+CHGCAR
+CHG
+DOSCAR
+EIGENVAL
+PROCAR
+vasprun.xml
+OUTCAR
+
+# Large scheduler/runtime output
+slurm-*.out
+*.o[0-9]*
+*.e[0-9]*
