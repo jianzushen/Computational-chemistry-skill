@@ -37,7 +37,9 @@ Computational Chemistry Skill 可能处理未发表结构、计算输入输出�
 
 ## 运行文件
 
-以下文件可能包含研究内容或本机信息：
+默认终审文件 `.review/review.html` 以及按需产生的 `.review/review_response.json` 可能包含研究内容或本机信息，不得提交到仓库。正式计算目录中的输入、结构、输出、日志和唯一 `README.md` 也应在分享前脱敏。
+
+显式高级项目还可能包含以下内部文件：
 
 ```text
 review_request.json
@@ -46,8 +48,9 @@ session.json
 lock.json
 server.log
 project_state.json
-实际输入、输出、日志和最终结构
 ```
+
+这些是高级兼容流程的内部记录，不是默认计算交付文件。
 
 归档、提交或分享前应检查并删除：绝对路径、用户名、主机名、账户、内部 IP、许可证信息和未发表正文。
 

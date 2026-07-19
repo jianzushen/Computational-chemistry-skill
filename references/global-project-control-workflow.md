@@ -46,7 +46,7 @@ If no `project_control/` exists, initialize it before creating new stage artifac
 
 Run:
 
-```powershell
+```text
 python scripts/project_control.py --project-root <project> init [metadata options]
 ```
 
@@ -78,7 +78,7 @@ Global states are projections of local evidence, not substitutes for local state
 
 Use:
 
-```powershell
+```text
 python scripts/project_control.py --project-root <project> audit
 python scripts/project_control.py --project-root <project> transition --to-state <STATE> --actor <actor>
 ```
