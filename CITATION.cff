@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "If you use Computational Chemistry Skill in research, please cite this software using the metadata below."
+title: "Computational Chemistry Skill"
+type: software
+authors:
+  - family-names: "Shen"
+    given-names: "Jianzu"
+    email: "jianzu.shen@outlook.com"
+repository-code: "https://github.com/jianzushen/Computational-chemistry-skill"
+url: "https://github.com/jianzushen/Computational-chemistry-skill"
+version: "1.0.0"
+date-released: "2026-07-19"
+license: MIT
+abstract: >-
+  A human-in-the-loop workflow for computational chemistry and materials
+  modeling that supports staged scientific planning, browser-based review,
+  calculation preparation, evidence-oriented result analysis, provenance,
+  and manuscript method drafting from actual computational records.
+keywords:
+  - computational chemistry
+  - quantum chemistry
+  - materials modeling
+  - scientific workflow
+  - human-in-the-loop
+  - provenance
