@@ -1,0 +1,10 @@
+blank_issues_enabled: false
+
+contact_links:
+  - name: Security Vulnerability / 安全漏洞
+    url: "mailto:jianzu.shen@outlook.com?subject=%5BSecurity%5D%20Computational%20Chemistry%20Skill%20vulnerability%20report"
+    about: Report command execution, file overwrite, path traversal, credential exposure, private-data leakage, or other security vulnerabilities by private email. / 请通过私密邮件报告命令执行、文件覆盖、路径穿越、凭据泄露、科研数据泄露或其他安全漏洞。
+
+  - name: Security Policy / 安全政策
+    url: "https://github.com/jianzushen/computational-chemistry-skill/blob/main/SECURITY.md"
+    about: Read the security scope, reporting requirements, and responsible disclosure process before submitting a report. / 报告问题前，请阅读安全范围、报告要求和负责任披露流程。
