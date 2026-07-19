@@ -1,30 +1,39 @@
 ---
 name: computational-chemistry-skill
-description: "Designs, reviews, versions, and approves end-to-end computational chemistry projects for molecules, materials, interfaces, adsorption, electronic structure, and dynamics. Supports global project control, request routing, provenance IDs, planned-versus-actual parameter audits, cross-dialog recovery, error diversion, and final delivery/archive; stage 1 goal/evidence planning; stage 2 models, inputs, returned-result acceptance, and formal batches; stage 3 resumable processing and evidence validation; and stage 4 provenance-accurate methods, evidence-calibrated conclusions, citations/licenses, and separate open-source reproduction mappings. Use for 计算化学项目总控、方案、表面/界面、计算输入、几何优化、正式批次、CDD/Bader/DOS/PDOS/COHP/QTAIM、数据处理、结果分析、论文方法、来源追踪、状态恢复、交付或归档. Enforces immutable gates and stage isolation; never runs, submits, monitors, retrieves, plots, deletes originals, or falsely attributes calculations."
+description: "Designs and reviews end-to-end computational chemistry work for molecules, materials, interfaces, adsorption, electronic structure, and dynamics. Starts underspecified requests with progressive stage-1 intake, creates one final browser review only after the required facts are complete, and produces the minimum runnable calculation files plus one README. Supports controlled PowerShell 7 for bounded Windows operations without making it a workflow dependency. Advanced initialized projects retain explicit provenance, stage isolation, returned-result validation, and manuscript/delivery workflows. Use for 计算化学方案、计算输入、几何优化、表面/界面、正式批次、CDD/Bader/DOS/PDOS/COHP/QTAIM、数据处理、结果分析、论文方法、来源追踪、状态恢复、交付或归档."
 ---
 
 # Computational Chemistry Workflow
 
-## Mandatory Browser Review
+## Default intake, review, and execution route
 
-Before any approval-dependent stage can complete, read and execute:
+For a new or underspecified request, read and follow all of:
 
-`references/browser_review_enforcement.md`
+- `references/execution-and-file-generation-rules.md`
+- `references/powershell-nonblocking-rules.md`
+- `references/stage-1-review-and-approval.md`
+- `references/browser_review_enforcement.md`
 
-Do not merely generate an HTML file. Generate `review/review_request.json`, start the local Flask review server, verify `GET /api/health`, actively open the system browser, and block workflow progression in `WAITING_FOR_REVIEW_DECISION` until a matching hash-bound `review/review_decision.json` is confirmed through the web page.
+Collect stage-1 information progressively. A request such as “help me optimize this structure with CP2K” is not authorization to create files. Ask only the next relevant questions until the calculation goal, structure or existing files, software and version, run location, environment-loading command, requested deliverables, required return files, and key scientific parameters are complete and mutually consistent. Ask scheduler resource questions only when the user requests a submission script.
 
-If the environment cannot open a graphical browser, do not continue automatically. Keep the review server available, provide the valid review URL, and remain in `WAITING_FOR_REVIEW_DECISION`. Page-connection telemetry is optional and must never replace the decision-file gate.
+Before intake is complete, do not create `.review/`, calculation input files, review records, manifests, or approval files. After consistency checks pass, generate or overwrite exactly `.review/review.html`. Create `.review/review_response.json` only when an automated browser-return mechanism actually needs it. User revisions overwrite the same page; never create numbered or “final” review copies.
+
+Use `scripts/staged_review.py check` and `scripts/staged_review.py render` when a machine-checkable default intake/review path is available. Browser auto-open is only a convenience: failure to open a browser does not block scientific analysis, and the local page path or verified URL must be returned instead.
+
+PowerShell is an optional bounded Windows adapter, not an analysis engine or workflow gate. When it is genuinely useful, use PowerShell 7 only as `pwsh -NoLogo -NoProfile -NonInteractive`, with a finite timeout and captured output. Do not use Windows PowerShell 5.1, background jobs, interactive prompts, or unbounded waits. WSL and Linux routes use Bash or the target program's native command. A failed PowerShell action must enter a continuing fallback state and must not prevent analysis or file generation.
+
+The existing hash-bound Flask review service and immutable project-control records remain available only for an explicitly initialized advanced project or when the user requests that mode. Those internal records stay outside the formal calculation delivery directory and do not change the default single-page/minimal-file contract.
 
 ## Route the request
 
 Determine the requested workflow stage before acting.
 
-For every request associated with an initialized project, first read all of:
+For every request associated with an explicitly initialized advanced project, first read all of:
 
 - `references/global-project-control-workflow.md`
 - `references/global-project-control-schema.md`
 
-Use `scripts/project_control.py audit` to read the global state, local stage-status projection, locked hashes, resume context, dependencies, approvals, and provenance before routing. A conflict pauses the downstream action; reconcile it through verified local gates and an explicit global transition, never by modification time. If this is a new project, initialize the independent `project_control/` and `provenance/` stores without claiming any scientific-stage approval. The global layer may read stage files but must never write them.
+Use `scripts/project_control.py audit` to read the global state, local stage-status projection, locked hashes, resume context, dependencies, approvals, and provenance before routing. A conflict pauses the downstream action; reconcile it through verified local gates and an explicit global transition, never by modification time. Do not initialize `project_control/` or `provenance/` for the default simple route. If the user explicitly selects the advanced project workflow, initialize those independent stores without claiming any scientific-stage approval. The global layer may read stage files but must never write them.
 
 When the active request depends on software compatibility, parameter translation, returned-file sufficiency, citations/licenses, or an open-source alternative, load only the applicable central records among `references/software_capability_matrix.yaml`, `references/software_parameter_mapping.yaml`, `references/software_output_requirements.yaml`, `references/software_citation_rules.yaml`, `references/citation_registry.json`, `references/method_citation_templates.md`, and `references/open_source_alternatives.yaml`. Treat all capability/version/license fields marked `UNVERIFIED` or `VERIFY_*` as requiring official confirmation; similarity never establishes equivalence.
 
@@ -91,7 +100,7 @@ For stage 5 requests involving final file validation, delivery manifests, reprod
 
 Enter stage 5 only after the local manuscript state is `MANUSCRIPT_CONTENT_APPROVED`. Write only within `project_delivery/` and global history stores. Add files through an explicit reviewed list, copy rather than move them, preserve source hashes, exclude restricted dependencies from the package, and never delete anything. Set `PROJECT_ARCHIVED` only after a clean delivery check and explicit user approval; reopening creates a new project version and preserves the prior archive.
 
-## Preserve stage isolation
+## Preserve stage isolation in advanced projects
 
 - Execute only the requested stage.
 - Use the global controller as a read-only observer of stage-owned directories. Write global state, audit, recovery, provenance, and delivery artifacts only under `project_control/`, `provenance/`, and `project_delivery/`; do not let recovery or routing mutate a local stage state.

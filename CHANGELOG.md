@@ -8,7 +8,27 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 ### Added
 
-- Reserved section for changes after version 1.0.0.
+- Reserved section for changes after version 1.1.0.
+
+## [1.1.0] - 2026-07-20
+
+### Added
+
+- Controlled PowerShell 7 execution rules using `pwsh -NoLogo -NoProfile -NonInteractive`, finite timeouts, output validation, and at most one justified retry.
+- Progressive stage-1 intake that confirms the calculation goal, structure/files, software/version, execution environment, requested deliverables, returned-result requirements, and key parameters before generating artifacts.
+- A deterministic `scripts/staged_review.py` checker/renderer and executable regression tests for the default intake and fixed review-page contract.
+
+### Changed
+
+- The default browser review is generated only after stage-1 completeness and consistency checks, at the fixed path `.review/review.html`; revisions overwrite the same page.
+- `.review/review_response.json` is optional and is created only when a real browser-return mechanism requires it.
+- Formal calculation directories now default to the target program's minimum runnable file set plus one `README.md`; scheduler scripts and `.ps1` launchers are generated only when requested and applicable.
+- WSL and Linux routes use Bash or target-software commands, while the existing hash-bound Flask review and provenance workflow remains an explicit advanced-project compatibility mode.
+
+### Fixed
+
+- PowerShell failures no longer block scientific analysis, review preparation, or calculation-file generation; failed Windows automation enters a continuing fallback or manual-execution state.
+- Documentation no longer presents unexecuted validation, generated approval/manifest/status files, or unsupported hardware estimates as default behavior.
 
 ## [1.0.0] - 2026-07-19
 
@@ -33,5 +53,6 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 - Browser closure, timeout, server exit, stale decisions, and hash mismatches are never interpreted as approval.
 - Credentials, private keys, license files, and sensitive cluster configuration are excluded from normal project inputs.
 
-[Unreleased]: https://github.com/jianzushen/Computational-chemistry-skill/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/jianzushen/Computational-chemistry-skill/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/jianzushen/Computational-chemistry-skill/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/jianzushen/Computational-chemistry-skill/releases/tag/v1.0.0

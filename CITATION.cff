@@ -8,14 +8,14 @@ authors:
     email: "jianzu.shen@outlook.com"
 repository-code: "https://github.com/jianzushen/Computational-chemistry-skill"
 url: "https://github.com/jianzushen/Computational-chemistry-skill"
-version: "1.0.0"
-date-released: "2026-07-19"
+version: "1.1.0"
+date-released: "2026-07-20"
 license: MIT
 abstract: >-
   A human-in-the-loop workflow for computational chemistry and materials
-  modeling that supports staged scientific planning, browser-based review,
-  calculation preparation, evidence-oriented result analysis, provenance,
-  and manuscript method drafting from actual computational records.
+  modeling that supports progressive scientific intake, a fixed final browser
+  review, minimal calculation-file preparation, controlled PowerShell 7,
+  evidence-oriented result analysis, and manuscript drafting from actual records.
 keywords:
   - computational chemistry
   - quantum chemistry

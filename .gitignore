@@ -62,6 +62,7 @@ local_projects/
 scratch/
 
 # Browser-review runtime artifacts
+.review/
 **/review/server.log
 **/review/session.json
 **/review/lock.json
@@ -97,6 +98,8 @@ vasprun.xml
 OUTCAR
 
 # Large scheduler/runtime output
+*.out
+*.err
 slurm-*.out
 *.o[0-9]*
 *.e[0-9]*

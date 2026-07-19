@@ -32,12 +32,12 @@ cd Computational-chemistry-skill
 python -m venv .venv
 ```
 
-Windows PowerShell：
+Windows PowerShell 7（无需激活脚本）：
 
 ```powershell
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-python -m pip install -r requirements-dev.txt
+pwsh -NoLogo -NoProfile -NonInteractive -Command "py -3.10 -m venv .venv"
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install -r requirements-dev.txt
 ```
 
 Linux 或 macOS：
@@ -90,20 +90,20 @@ science: correct QE cutoff parameter mapping
 - 失败返回位置
 - 对后续阶段的影响
 
-不得通过提示词绕过浏览器审批、内容哈希、用户决定或科学证据要求。
+默认简单流程不得跳过阶段一完整性检查和最终用户审查。高级项目不得绕过其内容哈希、用户决定或科学证据要求。
 
 ### 浏览器审查
 
-修改审查机制时必须保持：
+修改默认审查机制时必须保持：
 
-- 服务健康检查先于浏览器打开
-- 用户提交前保持阻塞
-- `request_id`、`stage`、`content_hash` 和 `status` 全部匹配
-- 决策文件原子写入
-- 旧决定、错误哈希和错误阶段被拒绝
-- `approved`、`revision_required`、`rejected` 三个分支可验证
-- 页面关闭、超时和服务器退出不等于批准
-- 每个阶段可使用独立浏览器窗口
+- 信息完整前不生成任何审查文件
+- 页面固定为 `.review/review.html`，修改时覆盖
+- 只有回传机制需要时才生成 `.review/review_response.json`
+- 浏览器自动打开失败时提供路径且不阻断流程
+- 正式计算目录只包含必要文件和一个 `README.md`
+- PowerShell 7 调用受限、可超时、可降级且不是单点依赖
+
+修改高级兼容审查时，还必须保持 `request_id`、`stage`、`content_hash` 和 `status` 匹配、原子写入、陈旧决定拒绝及三种决定分支可验证。
 
 ### Schema 和数据转换
 
