@@ -1,0 +1,50 @@
+cff-version: 1.2.0
+message: >-
+  If you use Computational Chemistry Skill in your research,
+  please cite this repository using the metadata provided here.
+type: software
+
+title: Computational Chemistry Skill
+
+abstract: >-
+  Computational Chemistry Skill is an AI-assisted, human-in-the-loop
+  research workflow for computational chemistry, quantum chemistry,
+  materials modeling, and high-performance computing projects. It helps
+  researchers translate scientific questions into evidence-oriented
+  calculation plans, prepare material models, generate software input
+  files and HPC scripts, inspect returned calculation results, guide data
+  processing, analyze scientific evidence, and prepare reproducible
+  computational-method descriptions. The project does not execute
+  production calculations or submit HPC jobs automatically. Calculations
+  are reviewed and executed by users in their own licensed software and
+  computing environments.
+
+authors:
+  - family-names: Shen
+    given-names: Jianzu
+    email: jianzu.shen@outlook.com
+
+repository-code: https://github.com/jianzushen/computational-chemistry-skill
+url: https://github.com/jianzushen/computational-chemistry-skill
+
+license: MIT
+
+keywords:
+  - computational chemistry
+  - quantum chemistry
+  - materials modeling
+  - density functional theory
+  - high-performance computing
+  - scientific computing
+  - workflow automation
+  - artificial intelligence
+  - reproducible research
+  - research software
+  - human-in-the-loop
+  - input generation
+  - provenance tracking
+
+contact:
+  - family-names: Shen
+    given-names: Jianzu
+    email: jianzu.shen@outlook.com
